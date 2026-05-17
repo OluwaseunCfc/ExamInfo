@@ -1,0 +1,485 @@
+/* =============================================
+   ExamInfo — Custom Stylesheet
+   A clean, modern educational platform theme
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+  --green:        #1a7a4a;
+  --green-light:  #22a25f;
+  --green-pale:   #e8f7ef;
+  --amber:        #f5a623;
+  --amber-light:  #ffd27f;
+  --amber-pale:   #fff8ec;
+  --dark:         #0f1c14;
+  --text:         #2b3d32;
+  --muted:        #6b7f72;
+  --border:       #ddeae2;
+  --white:        #ffffff;
+  --card-radius:  16px;
+  --transition:   0.25s ease;
+}
+
+/* ── Base ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: #f7fbf8;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Sora', sans-serif;
+  color: var(--dark);
+}
+
+/* ── Section Labels ── */
+.section-label {
+  display: inline-block;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green);
+  background: var(--green-pale);
+  padding: 4px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+/* ── NAVBAR ── */
+.navbar {
+  background: rgba(255,255,255,0.92) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 16px rgba(26,122,74,0.06);
+}
+
+.navbar-brand {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 1.45rem !important;
+  font-weight: 800 !important;
+  color: var(--green) !important;
+  letter-spacing: -0.03em;
+}
+
+.navbar-brand span {
+  color: var(--amber);
+}
+
+.navbar-nav .nav-link {
+  font-family: 'Sora', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text) !important;
+  padding: 6px 16px !important;
+  border-radius: 8px;
+  transition: background var(--transition), color var(--transition);
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  background: var(--green-pale);
+  color: var(--green) !important;
+}
+
+.navbar .form-control {
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-size: 0.88rem;
+  background: #f7fbf8;
+  transition: border var(--transition), box-shadow var(--transition);
+}
+
+.navbar .form-control:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(26,122,74,0.12);
+  outline: none;
+}
+
+.navbar .btn-outline-success {
+  border: 1.5px solid var(--green);
+  color: var(--green);
+  border-radius: 10px;
+  font-family: 'Sora', sans-serif;
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 8px 20px;
+  transition: all var(--transition);
+}
+
+.navbar .btn-outline-success:hover {
+  background: var(--green);
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(26,122,74,0.28);
+}
+
+/* ── CAROUSEL ── */
+.carousel {
+  border-radius: 0 0 24px 24px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+}
+
+.carousel-item img {
+  height: 540px;
+  object-fit: cover;
+  filter: brightness(0.62);
+}
+
+.carousel-caption {
+  bottom: 10%;
+  padding: 0 10%;
+}
+
+.carousel-caption h5 {
+  font-family: 'Sora', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffffff !important;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+  margin-bottom: 10px;
+}
+
+.carousel-caption p {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.88);
+  margin-bottom: 22px;
+}
+
+.carousel-caption .btn-warning {
+  background: var(--amber);
+  border: none;
+  color: var(--dark);
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  padding: 12px 15px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  transition: all var(--transition);
+  box-shadow: 0 4px 16px rgba(245,166,35,0.4);
+}
+
+.carousel-caption .btn-warning:hover {
+  background: #e8960f;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(245,166,35,0.5);
+}
+
+.carousel-indicators [data-bs-slide-to] {
+  width: 28px;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.5);
+  border: none;
+  transition: all var(--transition);
+}
+
+.carousel-indicators .active {
+  background: var(--amber) !important;
+  width: 48px;
+}
+
+/* ── SECTIONS ── */
+.section-title {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--dark);
+}
+
+.section-sub {
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 520px;
+  margin: 0 auto 2rem;
+}
+
+/* ── CARDS — shared ── */
+.card {
+  border: 1.5px solid var(--border);
+  border-radius: var(--card-radius);
+  background: var(--white);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 36px rgba(26,122,74,0.10);
+  border-color: var(--green);
+}
+
+/* ── ABOUT CARDS ── */
+#about .card {
+  padding: 2rem 1.5rem;
+}
+
+#about .card i {
+  font-size: 2.4rem;
+  color: var(--amber);
+  margin-bottom: 16px;
+  display: block;
+}
+
+#about .card h5 {
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+#about .card p {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+/* ── HOW IT WORKS ── */
+.how-section {
+  background: var(--green-pale);
+  border-radius: 24px;
+  padding: 3rem 2rem;
+}
+
+.how-section .card {
+  border: none;
+  background: var(--white);
+  border-radius: var(--card-radius);
+  box-shadow: 0 2px 16px rgba(26,122,74,0.07);
+}
+
+.step-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--dark);
+  font-family: 'Sora', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+
+.how-section .card i {
+  font-size: 2.2rem;
+  color: var(--green);
+  display: block;
+  margin-bottom: 12px;
+}
+
+.how-section .card h5 {
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.how-section .card p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ── SUBJECTS ── */
+#subjects .card {
+  border-left: 4px solid var(--amber);
+  padding: 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+#subjects .card h5 {
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+#subjects .card p {
+  color: var(--muted);
+  font-size: 0.88rem;
+  flex-grow: 1;
+  margin-bottom: 14px;
+}
+
+.btn-warning {
+  background: var(--amber);
+  border: none;
+  color: var(--dark);
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 8px 20px;
+  font-size: 0.85rem;
+  transition: all var(--transition);
+}
+
+.btn-warning:hover {
+  background: #e8960f;
+  color: var(--dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(245,166,35,0.35);
+}
+
+.btn-warning.btn-sm {
+  padding: 6px 16px;
+  font-size: 0.82rem;
+  align-self: flex-start;
+}
+
+/* ── TESTIMONIALS ── */
+.testimonial-section {
+  background: linear-gradient(135deg, var(--dark) 0%, #1a3d28 100%);
+  border-radius: 24px;
+  padding: 3.5rem 2rem;
+}
+
+.testimonial-section h2 {
+  color: var(--white);
+}
+
+.testimonial-section .section-sub {
+  color: rgba(255,255,255,0.6);
+}
+
+.testimonial-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--card-radius);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  backdrop-filter: blur(6px);
+  transition: background var(--transition), transform var(--transition);
+}
+
+.testimonial-card:hover {
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-4px);
+  border-color: rgba(255,255,255,0.2);
+}
+
+.testimonial-card i {
+  font-size: 2.4rem;
+  color: var(--amber);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.testimonial-card p {
+  color: rgba(255,255,255,0.85);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.testimonial-card h6 {
+  color: var(--amber-light);
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+/* ── FAQ ── */
+.accordion-item {
+  border: 1.5px solid var(--border);
+  border-radius: 12px !important;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.accordion-button {
+  font-family: 'Sora', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--dark);
+  background: var(--white);
+  padding: 18px 22px;
+}
+
+.accordion-button:not(.collapsed) {
+  background: var(--green-pale);
+  color: var(--green);
+  box-shadow: none;
+}
+
+.accordion-button:focus {
+  box-shadow: 0 0 0 3px rgba(26,122,74,0.12);
+}
+
+.accordion-button::after {
+  filter: hue-rotate(90deg);
+}
+
+.accordion-body {
+  color: var(--muted);
+  font-size: 0.92rem;
+  padding: 14px 22px 20px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark) !important;
+  border-top: 3px solid var(--amber);
+}
+
+footer h5 {
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  color: var(--amber) !important;
+  margin-bottom: 14px;
+}
+
+footer p, footer li, footer a {
+  font-size: 0.92rem;
+  color: rgba(255,255,255,0.72) !important;
+}
+
+footer ul li {
+  margin-bottom: 8px;
+}
+
+footer a {
+  text-decoration: none !important;
+  transition: color var(--transition);
+}
+
+footer a:hover {
+  color: var(--amber) !important;
+}
+
+footer hr {
+  border-color: rgba(255,255,255,0.12) !important;
+  margin: 2rem 0 1.2rem;
+}
+
+footer small {
+  color: rgba(255,255,255,0.45);
+  font-size: 0.82rem;
+}
+
+footer .bi {
+  color: var(--amber);
+  margin-right: 8px;
+}
+
+/* ── Responsive tweaks ── */
+@media (max-width: 768px) {
+  .carousel-item img { height: 320px; }
+  .carousel-caption h5 { font-size: 1.3rem; }
+  .carousel-caption p { font-size: 0.9rem; }
+  .section-title { font-size: 1.6rem; }
+}

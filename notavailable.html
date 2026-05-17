@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Not Available — ExamInfo</title>
+
+  <!-- Bootstrap -->
+  <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+   <link rel="stylesheet" href="./bootstrap-5.3.7-dist/css/bootstrap.min.css">
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Shared CSS -->
+  <link rel="stylesheet" href="Exam.css">
+
+  <style>
+    .notavail-wrap {
+      min-height: calc(100vh - 220px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 16px;
+    }
+
+    .notavail-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 52px 44px;
+      text-align: center;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 8px 40px rgba(26,122,74,0.08);
+    }
+
+    .notavail-icon-wrap {
+      width: 88px;
+      height: 88px;
+      border-radius: 24px;
+      background: var(--amber-pale);
+      border: 2px solid rgba(245,166,35,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      font-size: 2.6rem;
+      color: var(--amber);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    .notavail-card h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .notavail-card p {
+      color: var(--muted);
+      font-size: 0.97rem;
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1.5px solid var(--border);
+      margin: 28px 0;
+    }
+
+    .timetable-hint {
+      background: var(--green-pale);
+      border: 1px solid rgba(26,122,74,0.2);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      margin-bottom: 28px;
+    }
+
+    .timetable-hint i {
+      color: var(--green);
+      font-size: 1.1rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .timetable-hint p {
+      font-size: 0.85rem;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .timetable-hint strong {
+      color: var(--green);
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green);
+      color: #fff;
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 12px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      border: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 16px rgba(26,122,74,0.25);
+    }
+
+    .btn-home:hover {
+      background: #166040;
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(26,122,74,0.32);
+    }
+
+    .btn-subjects {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--green);
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 11px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      border: 1.5px solid rgba(26,122,74,0.35);
+      transition: all 0.25s ease;
+    }
+
+    .btn-subjects:hover {
+      background: var(--green-pale);
+      color: var(--green);
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-light">
+  <div class="container">
+    <a class="navbar-brand" href="Exam.html">Exam<span>Info</span></a>
+
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-3">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="Exam.html#about">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="Exam.html#subjects">Subjects</a></li>
+      </ul>
+      <form class="d-flex gap-2">
+        <input class="form-control" type="search" placeholder="Search subjects…">
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= MAIN ================= -->
+<div class="notavail-wrap">
+  <div class="notavail-card">
+
+    <div class="notavail-icon-wrap">
+      <i class="bi bi-calendar-x"></i>
+    </div>
+
+    <h1>Subject Not Available</h1>
+    <p>This subject isn't scheduled for today. You can only access subjects based on the current timetable.</p>
+
+    <hr class="divider">
+
+    <div class="timetable-hint">
+      <i class="bi bi-info-circle-fill"></i>
+      <p>Check your <strong>timetable</strong> to see which subject is available today, then come back and select the right one.</p>
+    </div>
+
+    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+      <a href="Exam.html" class="btn-home">
+        <i class="bi bi-house-door"></i> Go Home
+      </a>
+      <a href="Exam.html#subjects" class="btn-subjects">
+        <i class="bi bi-grid"></i> All Subjects
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="mt-0 pt-5 pb-3">
+  <div class="container">
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <h5>ExamInfo</h5>
+        <p>A simple learning platform that helps students practice questions and improve their exam performance.</p>
+      </div>
+
+      <div class="col-md-4">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#subjects">Subjects</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-4">
+        <h5>Contact</h5>
+        <p><i class="bi bi-envelope"></i>support@examinfo.com</p>
+        <p><i class="bi bi-phone"></i>+234 000 000 0000</p>
+        <p><i class="bi bi-geo-alt"></i>Lagos, Nigeria</p>
+      </div>
+
+    </div>
+    <hr>
+    <div class="text-center">
+      <small>© 2026 ExamInfo. All rights reserved.</small>
+    </div>
+  </div>
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

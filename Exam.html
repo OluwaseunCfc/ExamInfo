@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamInfo</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+   <link rel="stylesheet" href="./bootstrap-5.3.7-dist/css/bootstrap.min.css">
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+ 
+  <link rel="stylesheet" href="Exam.css">
+  
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+   
+    #page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0f1c14;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    #page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* Brand wordmark */
+    .loader-brand {
+      font-family: 'Sora', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .loader-brand span { color: #f5a623; }
+
+    /* Three bouncing dots */
+    .loader-dots {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .loader-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #f5a623;
+      display: inline-block;
+      animation: dotBounce 1.1s ease-in-out infinite both;
+    }
+
+    .loader-dots span:nth-child(1) { animation-delay: 0s;    background: #1a7a4a; }
+    .loader-dots span:nth-child(2) { animation-delay: 0.18s; background: #f5a623; }
+    .loader-dots span:nth-child(3) { animation-delay: 0.36s; background: #ffffff; }
+
+    @keyframes dotBounce {
+      0%, 80%, 100% { transform: translateY(0);    opacity: 0.5; }
+      40%            { transform: translateY(-14px); opacity: 1;   }
+    }
+
+    /* Tagline under dots */
+    .loader-tagline {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Hide body scroll while loader is visible */
+    body.loading { overflow: hidden; }
+  </style>
+</head>
+
+<body class="loading">
+
+<div id="page-loader">
+  <div class="loader-brand">Exam<span>Info</span></div>
+  <div class="loader-dots">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="loader-tagline">Loading your study space…</div>
+</div>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-light">
+  <div class="container">
+
+    <a class="navbar-brand" href="#">Exam<span>Info</span></a>
+
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-3">
+        <li class="nav-item">
+          <a class="nav-link active" href="#">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#about">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#subjects">Subjects</a>
+        </li>
+      </ul>
+
+      <form class="d-flex gap-2">
+        <input class="form-control" type="search" placeholder="Search subjects…">
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<!-- CAROUSEL -->
+<div id="carouselExampleDark" class="carousel carousel-dark slide" data-bs-ride="carousel">
+
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="2"></button>
+  </div>
+
+  <div class="carousel-inner">
+    <div class="carousel-item active" data-bs-interval="4000">
+      <img src="./assets/Carousel 1.jpeg" class="d-block w-100" alt="Study with confidence">
+      <div class="carousel-caption">
+        <h5>Master Your Exams with Confidence</h5>
+        <p>Access practice questions and answers</p>
+        <a href="#subjects" class="btn btn-warning">View Questions</a>
+      </div>
+    </div>
+
+    <div class="carousel-item" data-bs-interval="4000">
+      <img src="./assets/carousel 2.jpeg" class="d-block w-100" alt="Practice and learn">
+      <div class="carousel-caption">
+        <h5>Practice. Learn. Improve.</h5>
+        <p>Get clear explanations for every answer</p>
+        <a href="#subjects" class="btn btn-warning">View Questions</a>
+      </div>
+    </div>
+
+    <div class="carousel-item" data-bs-interval="4000">
+      <img src="./assets/carousel 3.jpeg" class="d-block w-100" alt="Your success starts here">
+      <div class="carousel-caption">
+        <h5>Your Success Starts Here</h5>
+        <p>Stay ahead with consistent practice</p>
+        <a href="#subjects" class="btn btn-warning">View Questions</a>
+      </div>
+    </div>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+
+<!-- ABOUT  -->
+<section class="container my-5 pt-2" id="about">
+  <div class="text-center mb-4">
+    <span class="section-label">About</span>
+    <h2 class="section-title">About This Platform</h2>
+    <p class="section-sub">A smart learning space built to help students practice and succeed.</p>
+  </div>
+
+  <div class="row g-4">
+  <div class="col-md-4" data-aos="zoom-in">
+      <div class="card h-100 text-center">
+        <i class="bi bi-journal-text"></i>
+        <h5>Practice Questions</h5>
+        <p>Access exam-style questions across subjects.</p>
+      </div>
+    </div>
+    
+    <div class="col-md-4" data-aos="zoom-in">
+      <div class="card h-100 text-center">
+        <i class="bi bi-lightbulb"></i>
+        <h5>Detailed Answers</h5>
+        <p>Learn with simple explanations step by step.</p>
+      </div>
+    </div>
+    <div class="col-md-4" data-aos="zoom-in">
+      <div class="card h-100 text-center">
+        <i class="bi bi-graph-up-arrow"></i>
+        <h5>Track Progress</h5>
+        <p>Monitor your improvement over time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!--  HOW IT WORKS -->
+
+<section class="container my-5">
+  <div class="how-section">
+    <div class="text-center mb-4">
+      <span class="section-label">Process</span>
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-sub">Follow these simple steps to start learning.</p>
+    </div>
+
+    <div class="row g-4 text-center">
+      <div class="col-md-4" data-aos="zoom-in">
+        <div class="card p-4 h-100">
+          <div class="step-badge">1</div>
+          <i class="bi bi-book"></i>
+          <h5>Choose Subject</h5>
+          <p>Select what you want to study.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="zoom-in">
+        <div class="card p-4 h-100">
+          <div class="step-badge">2</div>
+          <i class="bi bi-pencil-square"></i>
+          <h5>Practice</h5>
+          <p>Answer questions and test yourself.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="zoom-in">
+        <div class="card p-4 h-100">
+          <div class="step-badge">3</div>
+          <i class="bi bi-check-circle"></i>
+          <h5>Improve</h5>
+          <p>Check answers and learn better.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SUBJECTS -->
+
+<section class="container my-5" id="subjects">
+  <div class="text-center mb-4">
+    <span class="section-label">Subjects</span>
+    <h2 class="section-title">Browse Subjects</h2>
+    <p class="section-sub">Pick a subject and start practising today.</p>
+  </div>
+
+  <div class="row g-4">
+      
+    <div class="col-md-4" data-aos="fade-up">
+      <div class="card h-100">
+        <h5>Mathematics</h5>
+        <p>Algebra, fractions, equations and more.</p>
+        <a href="maths.html" class="btn btn-warning btn-sm">Read More</a>
+      </div>
+    </div>
+    
+    <div class="col-md-4" data-aos="fade-up">
+      <div class="card h-100">
+        <h5>English</h5>
+        <p>Grammar, comprehension and essay writing.</p>
+        <a href="English.html" class="btn btn-warning btn-sm">Read More</a>
+      </div>
+      
+    </div>
+    <div class="col-md-4" data-aos="fade-up">
+      <div class="card h-100">
+        <h5>National Value Education (NVE)</h5>
+        <p>Civic duties, values and moral education.</p>
+        <a href="Nve.html" class="btn btn-warning btn-sm">Read More</a>
+      </div>
+      
+    </div>
+    <div class="col-md-4" data-aos="fade-up">
+      <div class="card h-100">
+        <h5>Pre-vocational Studies (PVS)</h5>
+        <p>Practical skills and career foundations.</p>
+        <a href="Pvs.html" class="btn btn-warning btn-sm">Read More</a>
+      </div>
+      
+    </div>
+    <div class="col-md-4" data-aos="fade-up">
+      <div class="card h-100">
+        <h5>Basic Science & Technology (BST)</h5>
+        <p>Motion, force, energy and technology basics.</p>
+        <a href="Bst.html" class="btn btn-warning btn-sm">Read More</a>
+      </div>
+      
+    </div>
+    <div class="col-md-4" data-aos="fade-up">
+      <div class="card h-100">
+        <h5>French</h5>
+        <p>Vocabulary, grammar and conversational French.</p>
+        <a href="notavailable.html" class="btn btn-warning btn-sm">Read More</a>
+      </div>
+      
+    </div>
+    <div class="col-md-4" data-aos="fade-up">
+      <div class="card h-100">
+        <h5>Yoruba</h5>
+        <p>Language, culture and Yoruba literature.</p>
+        <a href="notavailable.html" class="btn btn-warning btn-sm">Read More</a>
+      </div>
+      
+    </div>
+    <div class="col-md-4" data-aos="fade-up">
+      <div class="card h-100">
+        <h5>Cultural & Creative Arts (CCA)</h5>
+        <p>Art, music, drama and creative expression.</p>
+        <a href="Cca.html" class="btn btn-warning btn-sm">Read More</a>
+      </div>
+      
+    </div>
+    <div class="col-md-4" data-aos="fade-up">
+      <div class="card h-100">
+        <h5>Christian Religious Studies (CRS)</h5>
+        <p>Bible knowledge, values and Christian living.</p>
+        <a href="Crs.html" class="btn btn-warning btn-sm">Read More</a>
+      </div>
+      
+    </div>
+    <div class="col-md-4" data-aos="fade-up">
+      <div class="card h-100">
+        <h5>Business Studies</h5>
+        <p>Commerce, bookkeeping and office practice.</p>
+        <a href="Business.html" class="btn btn-warning btn-sm">Read More</a>
+      </div>
+      
+    </div>
+    <div class="col-md-4" data-aos="fade-up">
+      <div class="card h-100">
+        <h5>History</h5>
+        <p>Nigerian and world history, events and dates.</p>
+        <a href="History.html" class="btn btn-warning btn-sm">Read More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!--  TESTIMONIALS  -->
+
+<section class="container my-5">
+  <div class="testimonial-section">
+    <div class="text-center mb-4">
+      <span class="section-label" style="background:rgba(255,255,255,0.12); color:#ffd27f;">Students</span>
+      <h2 class="section-title">What Students Say</h2>
+      <p class="section-sub">Real feedback from students using ExamInfo.</p>
+    </div>
+
+    <div class="row g-4">
+        
+      <div class="col-md-4" data-aos="zoom-in">
+        <div class="testimonial-card">
+          <i class="bi bi-person-circle"></i>
+          <p>"This platform helped me understand Mathematics better. The explanations are very simple."</p>
+          <h6>— Ayomide Ibrahim</h6>
+        </div>
+      </div>
+      
+      <div class="col-md-4" data-aos="zoom-in">
+        <div class="testimonial-card">
+          <i class="bi bi-person-circle"></i>
+          <p>"I use it every day before exams. It makes studying easier and faster."</p>
+          <h6>— Sarah Okonkwo</h6>
+        </div>
+      </div>
+      
+      <div class="col-md-4" data-aos="zoom-in">
+        <div class="testimonial-card">
+          <i class="bi bi-person-circle"></i>
+          <p>"The questions are similar to what we see in exams. Very helpful!"</p>
+          <h6>— Janet Ayobami</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!--  FAQ  -->
+
+<section class="container my-5">
+  <div class="text-center mb-4">
+    <span class="section-label">FAQ</span>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-sub">Quick answers to common questions.</p>
+  </div>
+
+  <div class="accordion" id="faqAccordion" data-aos="zoom-in">
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">
+          Is ExamInfo free to use?
+        </button>
+      </h2>
+      <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">Yes, all practice questions and answers are completely free for students.</div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">
+          Do I need to create an account?
+        </button>
+      </h2>
+      <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">No account is required for now. You can start learning immediately.</div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3">
+          Are the answers explained?
+        </button>
+      </h2>
+      <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">Yes, each answer comes with a simple step-by-step explanation.</div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q4">
+          Can I access all subjects anytime?
+        </button>
+      </h2>
+      <div id="q4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">Subjects may be scheduled based on the timetable system.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="mt-5 pt-5 pb-3">
+  <div class="container">
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <h5>ExamInfo</h5>
+        <p>A simple learning platform that helps students practice questions and improve their exam performance.</p>
+      </div>
+
+      <div class="col-md-4">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="#">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#subjects">Subjects</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-4">
+        <h5>Contact</h5>
+        <p><i class="bi bi-envelope"></i>support@examinfo.com</p>
+        <p><i class="bi bi-phone"></i>+234 805 042 6392</p>
+        <p><i class="bi bi-geo-alt"></i>Lagos, Nigeria</p>
+      </div>
+
+    </div>
+    <hr>
+    <div class="text-center">
+      <small>© 2026 ExamInfo. All rights reserved.</small>
+    </div>
+  </div>
+</footer>
+
+<!--  JS  -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  window.addEventListener('load', () => {
+    const loader = document.getElementById('page-loader');
+
+    setTimeout(() => {
+      loader.classList.add('hidden');
+      document.body.classList.remove('loading');
+    }, 800);
+  });
+</script>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>AOS.init();</script>
+<script src="./bootstrap-5.3.7-dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

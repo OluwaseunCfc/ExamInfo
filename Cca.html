@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cultural & Creative Arts — ExamInfo</title>
+
+  <!-- Bootstrap -->
+  <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+   <link rel="stylesheet" href="./bootstrap-5.3.7-dist/css/bootstrap.min.css">
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Shared CSS -->
+  <link rel="stylesheet" href="Exam.css">
+
+  <style>
+    /* ── Hero ── */
+    .math-hero {
+      background: linear-gradient(135deg, #0f1c14 0%, #1a3d28 60%, #1a7a4a 100%);
+      border-radius: 0 0 28px 28px;
+      padding: 56px 24px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .math-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(245,166,35,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .math-hero .hero-icon {
+      width: 68px; height: 68px; border-radius: 20px;
+      background: rgba(245,166,35,0.18);
+      border: 1.5px solid rgba(245,166,35,0.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; margin: 0 auto 20px; color: #f5a623;
+    }
+    .math-hero h1 {
+      font-family: 'Sora', sans-serif; font-size: 2.4rem;
+      font-weight: 800; color: #fff; letter-spacing: -0.03em; margin-bottom: 10px;
+    }
+    .math-hero p { color: rgba(255,255,255,0.65); font-size: 1rem; max-width: 460px; margin: 0 auto 24px; }
+    .hero-badges { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .hero-badge {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.8); font-family: 'Sora', sans-serif;
+      font-size: 0.75rem; font-weight: 600; padding: 5px 14px;
+      border-radius: 999px; letter-spacing: 0.05em;
+    }
+
+    /* ── Breadcrumb ── */
+    .breadcrumb-bar {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'Sora', sans-serif; font-size: 0.82rem;
+      color: var(--muted); padding: 16px 0 4px;
+    }
+    .breadcrumb-bar a { color: var(--green); text-decoration: none; font-weight: 600; }
+    .breadcrumb-bar a:hover { text-decoration: underline; }
+    .breadcrumb-bar .bi-chevron-right { font-size: 0.7rem; }
+
+    /* ── Content Blocks ── */
+    .content-block {
+      border-radius: 16px; padding: 28px 28px 24px;
+      margin-bottom: 24px; border: 1.5px solid transparent;
+    }
+    .block-objectives {
+      background: #fff8ec;
+      border-color: rgba(245,166,35,0.35);
+      border-left: 5px solid #f5a623;
+    }
+    .block-theory {
+      background: #e8f7ef;
+      border-color: rgba(26,122,74,0.25);
+      border-left: 5px solid #1a7a4a;
+    }
+    .block-title {
+      font-family: 'Sora', sans-serif; font-size: 1.05rem; font-weight: 700;
+      color: var(--dark); margin-bottom: 18px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .block-title .block-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .block-objectives .block-icon { background: rgba(245,166,35,0.2); color: #c07d00; }
+    .block-theory .block-icon    { background: rgba(26,122,74,0.15);  color: var(--green); }
+
+    /* ── Sidebar ── */
+    .sidebar-card {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 22px; margin-bottom: 20px;
+    }
+    .sidebar-card h6 {
+      font-family: 'Sora', sans-serif; font-weight: 700; font-size: 0.88rem;
+      color: var(--dark); margin-bottom: 14px;
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .sidebar-link {
+      display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+      border-radius: 10px; text-decoration: none; color: var(--text);
+      font-size: 0.88rem; font-weight: 500;
+      transition: background 0.2s, color 0.2s; margin-bottom: 4px;
+    }
+    .sidebar-link:hover  { background: var(--green-pale); color: var(--green); }
+    .sidebar-link.active { background: var(--green-pale); color: var(--green); font-weight: 700; }
+    .sidebar-link i { font-size: 1rem; width: 20px; text-align: center; }
+
+    /* ── Back button ── */
+    .btn-back {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'Sora', sans-serif; font-size: 0.85rem; font-weight: 600;
+      color: var(--green); background: var(--green-pale);
+      border: 1.5px solid rgba(26,122,74,0.2); border-radius: 10px;
+      padding: 7px 16px; text-decoration: none; transition: all 0.2s;
+    }
+    .btn-back:hover { background: var(--green); color: #fff; }
+
+    /* ════════════════════════════════
+       OBJECTIVES BROWSER
+    ════════════════════════════════ */
+    .obj-card {
+      background: #ffffff;
+      border: 1.5px solid rgba(245,166,35,0.25);
+      border-radius: 14px;
+      padding: 24px 22px 20px;
+      margin-bottom: 0;
+    }
+
+    /* Question number pill */
+    .obj-num {
+      font-family: 'Sora', sans-serif;
+      font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: #c07d00; margin-bottom: 10px;
+    }
+
+    /* Question text */
+    .obj-question {
+      font-family: 'Sora', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      color: var(--dark); line-height: 1.5; margin-bottom: 18px;
+    }
+
+    /* Options */
+    .obj-options { display: flex; flex-direction: column; gap: 9px; margin-bottom: 20px; }
+
+    .obj-option {
+      display: flex; align-items: center; gap: 12px;
+      padding: 11px 14px; border: 1.5px solid var(--border);
+      border-radius: 10px; background: #fafcfa;
+      font-size: 0.92rem; color: var(--text);
+      cursor: default; user-select: none;
+    }
+
+    .obj-letter {
+      width: 28px; height: 28px; border-radius: 7px;
+      background: rgba(0,0,0,0.05);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Sora', sans-serif; font-weight: 700;
+      font-size: 0.8rem; color: var(--muted); flex-shrink: 0;
+    }
+
+    /* Answer reveal */
+    .obj-answer {
+      display: none;
+      background: #eafaf1; border: 1.5px solid #27ae60;
+      border-radius: 10px; padding: 11px 16px;
+      font-size: 0.88rem; color: #1a5c38;
+      margin-bottom: 20px; align-items: center; gap: 10px;
+    }
+    .obj-answer.visible { display: flex; }
+    .obj-answer i { color: #27ae60; font-size: 1rem; flex-shrink: 0; }
+
+    /* Nav row */
+    .obj-nav {
+      display: flex; align-items: center;
+      justify-content: space-between; gap: 12px;
+      padding-top: 4px;
+    }
+    .obj-counter {
+      font-family: 'Sora', sans-serif; font-size: 0.8rem;
+      font-weight: 600; color: var(--muted);
+      background: rgba(0,0,0,0.05); padding: 4px 14px;
+      border-radius: 99px;
+    }
+
+    /* Prev / Next buttons */
+    .btn-obj {
+      font-family: 'Sora', sans-serif; font-weight: 700;
+      font-size: 0.85rem; border-radius: 10px; padding: 6px 10px;
+      border: none; cursor: pointer; transition: all 0.2s;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+    .btn-obj-primary {
+      background: var(--green); color: #fff;
+      box-shadow: 0 4px 12px rgba(26,122,74,0.22);
+    }
+    .btn-obj-primary:hover { background: #166040; transform: translateY(-1px); }
+    .btn-obj-primary:disabled {
+      background: var(--border); color: var(--muted);
+      box-shadow: none; cursor: not-allowed; transform: none;
+    }
+    .btn-obj-ghost {
+      background: var(--green-pale); color: var(--green);
+      border: 1.5px solid rgba(26,122,74,0.2);
+    }
+    .btn-obj-ghost:hover { background: var(--green); color: #fff; }
+
+    /* Show answer toggle */
+    .btn-show-ans {
+      font-family: 'Sora', sans-serif; font-weight: 600;
+      font-size: 0.82rem; border-radius: 8px; padding: 4px 5px;
+      border: 1.5px solid rgba(245,166,35,0.4);
+      background: var(--amber-pale); color: #c07d00;
+      cursor: pointer; transition: all 0.2s;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-show-ans:hover { background: #f5a623; color: #fff; border-color: #f5a623; }
+
+    /* ── Sidebar navigator dots ── */
+    #qNav { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    /* ════════════════════════════════
+       THEORY SECTION
+    ════════════════════════════════ */
+    .theory-list { list-style: none; padding: 0; margin: 0; }
+
+    .theory-item {
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(26,122,74,0.12);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .theory-item:last-child { margin-bottom: 0; }
+
+    .theory-num {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: var(--green); color: #fff;
+      font-family: 'Sora', sans-serif; font-weight: 800;
+      font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+
+    .theory-content { flex: 1; }
+
+    .theory-q {
+      font-family: 'Sora', sans-serif; font-weight: 700;
+      font-size: 0.95rem; color: var(--dark); margin-bottom: 8px;
+      line-height: 1.45;
+    }
+
+    .theory-ans {
+      font-size: 0.9rem; color: var(--text);
+      line-height: 1.7; margin: 0;
+    }
+
+    .theory-ans strong { color: var(--green); }
+  </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-light">
+  <div class="container">
+    <a class="navbar-brand" href="Exam.html">Exam<span>Info</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-3">
+        <li class="nav-item"><a class="nav-link" href="Exam.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="Exam.html#about">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="Exam.html#subjects">Subjects</a></li>
+      </ul>
+      <form class="d-flex gap-2">
+        <input class="form-control" type="search" placeholder="Search subjects…">
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<div class="math-hero">
+  <div class="hero-icon"><i class="bi bi-palette"></i></div>
+  <h1>Cultural & Creative Arts</h1>
+  <p>Practice questions, objectives, and theory — all in one place.</p>
+  <div class="hero-badges">
+    <span class="hero-badge">Music</span>
+    <span class="hero-badge">Dance</span>
+    <span class="hero-badge">Drama</span>
+    <span class="hero-badge">Visual Art</span>
+    <span class="hero-badge">Crafts</span>
+  </div>
+</div>
+
+<!-- ================= MAIN CONTENT ================= -->
+<div class="container my-5">
+
+  <div class="breadcrumb-bar mb-4">
+    <a href="Exam.html"><i class="bi bi-house-door"></i> Home</a>
+    <i class="bi bi-chevron-right"></i>
+    <a href="Exam.html#subjects">Subjects</a>
+    <i class="bi bi-chevron-right"></i>
+    <span>Cultural & Creative Arts</span>
+  </div>
+
+  <div class="row g-4">
+
+    <!-- ── Left: Main Content ── -->
+    <div class="col-lg-8">
+
+      <!-- ══ OBJECTIVES ══ -->
+      <div class="content-block block-objectives">
+        <div class="block-title">
+          <span class="block-icon"><i class="bi bi-bullseye"></i></span>
+          Objectives
+          <span style="margin-left:auto; font-family:'DM Sans',sans-serif; font-size:0.8rem; font-weight:400; color:var(--muted);">Browse all 20 questions</span>
+        </div>
+
+        <div class="obj-card">
+          <!-- Question display -->
+          <div class="obj-num" id="objNum">Question 1 of 20</div>
+          <div class="obj-question" id="objQuestion"></div>
+          <div class="obj-options" id="objOptions"></div>
+
+          <!-- Answer reveal -->
+          <div class="obj-answer" id="objAnswer">
+            <i class="bi bi-check-circle-fill"></i>
+            <span id="objAnswerText"></span>
+          </div>
+
+          <!-- Controls -->
+          <div class="obj-nav">
+            <div style="display:flex; gap:8px;">
+              <button class="btn-obj btn-obj-ghost" id="btnPrev" onclick="goObj(-1)">
+                <i class="bi bi-chevron-left"></i> Prev
+              </button>
+              <button class="btn-obj btn-obj-primary" id="btnNext" onclick="goObj(1)">
+                Next <i class="bi bi-chevron-right"></i>
+              </button>
+            </div>
+            <button class="btn-show-ans" id="btnShowAns" onclick="toggleAnswer()">
+              <i class="bi bi-eye"></i> 
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ THEORY ══ -->
+      <div class="content-block block-theory">
+        <div class="block-title">
+          <span class="block-icon"><i class="bi bi-book-half"></i></span>
+          Theory Questions
+        </div>
+
+        <ul class="theory-list">
+
+          <li class="theory-item">
+            <div class="theory-num">1</div>
+            <div class="theory-content">
+              <p class="theory-q">Name one form of visual art.</p>
+              <p class="theory-ans">
+                A form of visual art is painting, drawing, sculpture or pottery.
+              </p>
+            </div>
+          </li>
+
+          <li class="theory-item">
+            <div class="theory-num">2</div>
+            <div class="theory-content">
+              <p class="theory-q">What is rhythm in music?</p>
+              <p class="theory-ans">
+                Rhythm is the pattern of beats or timing in a piece of music.
+              </p>
+            </div>
+          </li>
+
+          <li class="theory-item">
+            <div class="theory-num">3</div>
+            <div class="theory-content">
+              <p class="theory-q">Give one function of drama.</p>
+              <p class="theory-ans">
+                Drama can teach lessons, tell stories, or show how people behave.
+              </p>
+            </div>
+          </li>
+
+          <li class="theory-item">
+            <div class="theory-num">4</div>
+            <div class="theory-content">
+              <p class="theory-q">What is craft?</p>
+              <p class="theory-ans">
+                Craft is making objects by hand, such as baskets, pottery or beadwork.
+              </p>
+            </div>
+          </li>
+
+          <li class="theory-item">
+            <div class="theory-num">5</div>
+            <div class="theory-content">
+              <p class="theory-q">Why is cultural art important?</p>
+              <p class="theory-ans">
+                Cultural art helps people keep their traditions alive and express their identity.
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- ── Right: Sidebar ── -->
+    <div class="col-lg-4">
+
+      <!-- Question navigator -->
+      <div class="sidebar-card">
+        <h6>Question Navigator</h6>
+        <div id="qNav"></div>
+      </div>
+
+      <!-- All Subjects -->
+      <div class="sidebar-card">
+        <h6>All Subjects</h6>
+        <a class="sidebar-link" href="maths.html"><i class="bi bi-calculator"></i> Mathematics</a>
+        <a class="sidebar-link" href="English.html"><i class="bi bi-translate"></i> English</a>
+        <a class="sidebar-link" href="Nve.html"><i class="bi bi-globe2"></i> National Value Education</a>
+        <a class="sidebar-link" href="Pvs.html"><i class="bi bi-tools"></i> Pre-vocational Studies</a>
+        <a class="sidebar-link" href="Bst.html"><i class="bi bi-cpu"></i> Basic Science & Technology</a>
+        <a class="sidebar-link" href="notavailable.html"><i class="bi bi-chat-dots"></i> French</a>
+        <a class="sidebar-link" href="notavailable.html"><i class="bi bi-journals"></i> Yoruba</a>
+        <a class="sidebar-link" class="sidebar-link active" href="Cca.html"><i class="bi bi-palette"></i> Cultural & Creative Arts</a>
+        <a class="sidebar-link" href="Crs.html"><i class="bi bi-book"></i> Christian Religious Studies</a>
+        <a class="sidebar-link" href="Business.html"><i class="bi bi-briefcase"></i> Business Studies</a>
+        <a class="sidebar-link" href="History.html"><i class="bi bi-hourglass-split"></i> History</a>
+      </div>
+
+
+      <!-- Tip -->
+      <div class="sidebar-card" style="background:var(--amber-pale); border-color:rgba(245,166,35,0.3);">
+        <h6 style="color:#c07d00;">💡 Study Tip</h6>
+        <p style="font-size:0.88rem; color:var(--text); margin:0;">
+          Try to answer each question mentally before revealing the answer. Active recall is one of the most effective study techniques.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <a href="Exam.html#subjects" class="btn-back">
+      <i class="bi bi-arrow-left"></i> Back to Subjects
+    </a>
+  </div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="mt-5 pt-5 pb-3">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h5>ExamInfo</h5>
+        <p>A simple learning platform that helps students practice questions and improve their exam performance.</p>
+      </div>
+      <div class="col-md-4">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="Exam.html">Home</a></li>
+          <li><a href="Exam.html#about">About</a></li>
+          <li><a href="Exam.html#subjects">Subjects</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h5>Contact</h5>
+        <p><i class="bi bi-envelope"></i>support@examinfo.com</p>
+        <p><i class="bi bi-phone"></i>+234 000 000 0000</p>
+        <p><i class="bi bi-geo-alt"></i>Lagos, Nigeria</p>
+      </div>
+    </div>
+    <hr>
+    <div class="text-center">
+      <small>© 2026 ExamInfo. All rights reserved.</small>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* ══════════════════════════════════
+   20 OBJECTIVE QUESTIONS
+   Each: q = question, opts = options (A-D), ans = correct index (0-based)
+══════════════════════════════════ */
+const questions = [
+  { q: 'Which of these is a musical instrument?',
+    opts: ['Table', 'Guitar', 'Book', 'Chair'], ans: 1 },
+  { q: 'What do dancers use in a performance?',
+    opts: ['Paint', 'Movement', 'Maths', 'Water'], ans: 1 },
+  { q: 'Which art form uses colour and brushes?',
+    opts: ['Music', 'Drama', 'Painting', 'Cooking'], ans: 2 },
+  { q: 'What does a sculptor make?',
+    opts: ['Songs', 'Drama scripts', 'Statues', 'Food'], ans: 2 },
+  { q: 'Which is part of a theatre?',
+    opts: ['Stage', 'Wheel', 'Plant', 'Road'], ans: 0 },
+  { q: 'What is a costume in drama?',
+    opts: ['A type of food', 'Clothes actors wear', 'A building', 'A song'], ans: 1 },
+  { q: 'Which activity is a craft?',
+    opts: ['Sewing a shirt', 'Running fast', 'Singing only', 'Reading a book'], ans: 0 },
+  { q: 'Which colour is made by mixing red and white?',
+    opts: ['Purple', 'Pink', 'Green', 'Orange'], ans: 1 },
+  { q: 'What is a rhythm?',
+    opts: ['A kind of fruit', 'A beat pattern in music', 'A classroom', 'A drawing tool'], ans: 1 },
+  { q: 'Which tool is used for drawing?',
+    opts: ['Spade', 'Brush', 'Hammer', 'Knife'], ans: 1 },
+  { q: 'What is drama?',
+    opts: ['A play or performance', 'A mathematics class', 'A cooking recipe', 'A train'], ans: 0 },
+  { q: 'Which is a visual art material?',
+    opts: ['Clay', 'Soap', 'Electricity', 'Rice'], ans: 0 },
+  { q: 'Which work uses sound and poetry?',
+    opts: ['Music', 'Carpentry', 'Agriculture', 'Banking'], ans: 0 },
+  { q: 'A painter usually works with?',
+    opts: ['Music notes', 'Paint and canvas', 'Food and water', 'Phone apps'], ans: 1 },
+  { q: 'Which is a performing art?',
+    opts: ['Dance', 'Table', 'Road', 'Plant'], ans: 0 },
+  { q: 'Why do artists use sketching?',
+    opts: ['To plan their work', 'To cook food', 'To sell goods', 'To drive cars'], ans: 0 },
+  { q: 'Which is a creative job?',
+    opts: ['Doctor', 'Actor', 'Pilot', 'Judge'], ans: 1 },
+  { q: 'What makes a good costume?',
+    opts: ['Dirty clothes', 'Appropriate and colourful clothes', 'Heavy rocks', 'Long papers'], ans: 1 },
+  { q: 'Which is a craft material?',
+    opts: ['Clay', 'Soap', 'Electricity', 'Glass'], ans: 0 },
+  { q: 'What does an audience do?',
+    opts: ['Perform on stage', 'Watch the show', 'Sell goods', 'Cook food'], ans: 1 },
+];
+
+let current     = 0;
+let answerShown = false;
+const letters   = ['A', 'B', 'C', 'D'];
+
+/* ── Render current question ── */
+function render() {
+  const q = questions[current];
+  answerShown = false;
+
+  document.getElementById('objNum').textContent      = `Question ${current + 1} of ${questions.length}`;
+  document.getElementById('objQuestion').textContent = q.q;
+
+  // Options
+  const container = document.getElementById('objOptions');
+  container.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'obj-option';
+    div.innerHTML = `
+      <span class="obj-letter">${letters[i]}</span>
+      <span>${opt}</span>
+    `;
+    container.appendChild(div);
+  });
+
+  // Hide answer
+  const ansEl = document.getElementById('objAnswer');
+  ansEl.classList.remove('visible');
+  document.getElementById('objAnswerText').textContent =
+    `Correct answer: ${letters[q.ans]} — ${q.opts[q.ans]}`;
+
+  // Reset show-answer button
+  const btn = document.getElementById('btnShowAns');
+  btn.innerHTML = '<i class="bi bi-eye"></i> Show';
+
+  // Prev/Next state
+  document.getElementById('btnPrev').disabled = (current === 0);
+  document.getElementById('btnNext').disabled = (current === questions.length - 1);
+
+  updateNav();
+}
+
+/* ── Toggle answer visibility ── */
+function toggleAnswer() {
+  answerShown = !answerShown;
+  const ansEl = document.getElementById('objAnswer');
+  const btn   = document.getElementById('btnShowAns');
+  if (answerShown) {
+    ansEl.classList.add('visible');
+    btn.innerHTML = '<i class="bi bi-eye-slash"></i> Hide';
+  } else {
+    ansEl.classList.remove('visible');
+    btn.innerHTML = '<i class="bi bi-eye"></i> Check';
+  }
+}
+
+/* ── Navigate ── */
+function goObj(dir) {
+  const next = current + dir;
+  if (next >= 0 && next < questions.length) {
+    current = next;
+    render();
+  }
+}
+
+/* ── Sidebar navigator dots ── */
+function buildNav() {
+  const nav = document.getElementById('qNav');
+  nav.innerHTML = '';
+  questions.forEach((_, i) => {
+    const btn = document.createElement('button');
+    Object.assign(btn.style, {
+      width: '32px', height: '32px', borderRadius: '8px',
+      border: '1.5px solid var(--border)', background: '#fafcfa',
+      fontFamily: 'Sora,sans-serif', fontWeight: '700',
+      fontSize: '0.75rem', color: 'var(--muted)',
+      cursor: 'pointer', transition: 'all 0.18s'
+    });
+    btn.textContent = i + 1;
+    btn.id = `navBtn${i}`;
+    btn.onclick = () => { current = i; render(); };
+    nav.appendChild(btn);
+  });
+}
+
+function updateNav() {
+  questions.forEach((_, i) => {
+    const btn = document.getElementById(`navBtn${i}`);
+    if (!btn) return;
+    if (i === current) {
+      Object.assign(btn.style, {
+        background: 'var(--green)', color: '#fff',
+        borderColor: 'var(--green)',
+        boxShadow: '0 2px 8px rgba(26,122,74,0.3)'
+      });
+    } else {
+      Object.assign(btn.style, {
+        background: '#fafcfa', color: 'var(--muted)',
+        borderColor: 'var(--border)', boxShadow: 'none'
+      });
+    }
+  });
+}
+
+/* ── Init ── */
+window.addEventListener('DOMContentLoaded', () => {
+  buildNav();
+  render();
+});
+</script>
+
+</body>
+</html>
